@@ -26,7 +26,7 @@ function trip(){const t=now(),L=rows.length?rows[rows.length-1]:null;let a={mi:0
  return{started,mi,base,eta:base+PEND*MIN,done:mi>=TOTAL-1,by:a.by,at:m=>base+minAt(m)*MIN}}
 const snap=mi=>{const s=T.stops.find(s=>Math.abs(s.mi-mi)<1.5);return s?s.mi:mi<4?0:mi>TOTAL-6?TOTAL:mi};
 const hv=(a,b)=>{const r=Math.PI/180,x=Math.sin((b[1]-a[1])*r/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin((b[0]-a[0])*r/2)**2;return 7917.6*Math.asin(Math.sqrt(x))};
-const LINE=(()=>{const c=T.route,cum=[0];for(let i=1;i<c.length;i++)cum.push(cum[i-1]+hv(c[i-1],c[i]));const k=(TOTAL-2-T.m0)/cum[cum.length-1];return{c,mi:cum.map(x=>T.m0+x*k)}})();
+const LINE=(()=>{const c=T.route,cum=[0];for(let i=1;i<c.length;i++)cum.push(cum[i-1]+hv(c[i-1],c[i]));const k=TOTAL/cum[cum.length-1];return{c,mi:cum.map(x=>x*k)}})();
 const segNear=(c,p)=>{let d=1e9,i=0,f=0;const k=Math.cos(p[1]*Math.PI/180);for(let j=1;j<c.length;j++){const a=c[j-1],b=c[j],x=(b[0]-a[0])*k,y=b[1]-a[1],u=(p[0]-a[0])*k,v=p[1]-a[1],t=Math.max(0,Math.min(1,(u*x+v*y)/(x*x+y*y||1))),q=Math.hypot(u-t*x,v-t*y)*69.1;if(q<d){d=q;i=j;f=t}}return{off:d,i,f}};
 const where=(lon,lat)=>{const s=segNear(LINE.c,[lon,lat]);let mi=LINE.mi[s.i-1]+(LINE.mi[s.i]-LINE.mi[s.i-1])*s.f;if(lat<34.05&&lon>-81.15)mi=0;if(lat>38.24&&lon<-85.7)mi=TOTAL;return{mi,off:s.off}};
 const ptAt=m=>{let i=LINE.mi.findIndex(x=>x>=m);if(i<0)i=LINE.c.length-1;return[LINE.c[i][1],LINE.c[i][0]]};
@@ -66,7 +66,7 @@ left.onchange=()=>{if(left.value){store.set('left',left.value);showLeft();clock(
 /* stops: [mile, icon, colour, title, tags, text, stop number]. A stop number shows arrival at that stop. */
 const S=T.stops.map(s=>s.mi);
 const TL=[
- [0,'🏠','#ffc93c','Leave Columbia',[],'Full tank, empty bladders. Take I-126 to I-26 west and stay on it for 150 miles.'],
+ [0,'🏠','#ffc93c','Leave Columbia',[],'The trip is timed from the main post office on Assembly Street. Full tank, empty bladders. Take I-126 to I-26 west and stay on it for 150 miles.'],
  [S[0],'🐮','#ffb3c1','Quick bathroom: <span class="nb">Chick-fil-A</span>, Spartanburg',['10 min','I-26 exit 21B'],'1503 W O Ezell Blvd, under a mile off the highway. Nobody orders a meal yet. A passenger checks the gorge here. Backup: Cracker Barrel off exit 19B.'],
  [113.7,'🎉','','North Carolina line',[],'Skip the welcome center at mile 68. It’s closed for rebuilding until spring. The climb up Saluda Grade starts soon, and ears will pop.'],
  [151.9,'🔀','','Asheville: I-40 or plan B',[],'Take I-40 west unless the gorge is closed or more than 45 minutes slow. For plan B, stay on I-26 west, take I-81 south, and have lunch in Johnson City instead of Canton.'],
@@ -78,7 +78,7 @@ const TL=[
  [430.4,'🌇','','Lexington: I-75 to I-64 west',[],'Exit 118. The sun sets about 5:25, and I-64 points right at it. Sunglasses ready, headlights on.'],
  [S[4],'🌟','#ffb3c1','Last bathroom: Woodford County rest area',['10 min','I-64 mile 61'],'In and out. About an hour to go. Call ahead so dinner is ready.','w28'],
  [505,'🌉','','Ohio River bridge',[],'From I-64, take exit 5A to I-65 north. Everyone cheers at the Indiana sign.'],
- [TOTAL,'🎄','#ffc93c','Home in Jeffersonville',[],'Hugs, dinner and second Christmas.']];
+ [TOTAL,'🎄','#ffc93c','Home in Jeffersonville',[],'Timed to the post office on Court Avenue, just over the bridge. Hugs, dinner and second Christmas.']];
 let shut={};
 $('tl').innerHTML=TL.map((x,i)=>`<li class="${x[4].length||i===0||i===TL.length-1?'':'drive'}"><time data-t="${i}"></time><div class="dot"><b style="--c:${x[2]||'#e4def8'}">${x[1]}</b></div><div class="tx"><h3>${x[3]}</h3>${x[4].map(g=>`<span class="tag">${g}</span>`).join('')}${x[6]?`<span id="${x[6]}"></span>`:''}<p>${x[5]}</p></div></li>`).join('');
 /* where it could slow down */
@@ -146,10 +146,10 @@ async function ncReports(s){if(s.mi>200)return{reps:[],signs:[]};let j;for(let i
  const signs=(R('signs')||[]).map(x=>{const p=spot(x);if(!p||p.loop)return null;const m=[].concat(x.msgs||[]).map(q=>String(q).replace(/<[^>]*>|\[[^\]]*\]|\s+/g,' ').replace(/ +/g,' ').trim()).filter(q=>/CRASH|INCIDENT|CLOS|DELAY|SLOW|STOP|CONGEST|DETOUR|ICE|ICY|SNOW|FOG|\bMIN\b/i.test(q)&&!/WIDE LOAD|NO_MESSAGE/i.test(q));return m.length?{...p,text:m.join(' / ')}:null}).filter(Boolean).filter((x,i,a)=>a.findIndex(y=>y.text===x.text)===i).slice(0,2);
  return{reps,signs}}
 const tt=u=>fetch('https://api.tomtom.com/'+u+'key='+encodeURIComponent(window.TT_KEY)).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
-async function timeRoad(id,s){const M=id==='i40'?[195,268,340,410,475]:[0,0,268,340,410,475],pins=T.pins[id].filter((p,i)=>!M[i]||M[i]>s.mi+4);let a=[34.0007,-81.0348],head='';
+async function timeRoad(id,s){const M=id==='i40'?[195,268,340,410,475]:[0,0,268,340,410,475],pins=T.pins[id].filter((p,i)=>!M[i]||M[i]>s.mi+4);let a=[34.00678,-81.03883],head='';
  if(s.mi>4){const i=Math.max(1,LINE.mi.findIndex(x=>x>=s.mi)),p=LINE.c[i-1],q=LINE.c[i];a=[p[1],p[0]];head='vehicleHeading='+(Math.round(Math.atan2((q[0]-p[0])*Math.cos(p[1]*Math.PI/180),q[1]-p[1])*180/Math.PI)+360)%360+'&'}
  const later=!s.started&&s.base-Date.now()>6e5?`departAt=${new Date(s.base).toISOString().slice(0,19)}Z&`:'';
- const j=await tt(`routing/1/calculateRoute/${[a,...pins,[38.2776,-85.7372]].map(p=>p.map(x=>x.toFixed(5)).join(',')).join(':')}/json?traffic=true&travelMode=car&routeType=fastest&routeRepresentation=summaryOnly&${head}${later}`),r=j.routes[0].summary;
+ const j=await tt(`routing/1/calculateRoute/${[a,...pins,[38.27616,-85.74004]].map(p=>p.map(x=>x.toFixed(5)).join(',')).join(':')}/json?traffic=true&travelMode=car&routeType=fastest&routeRepresentation=summaryOnly&${head}${later}`),r=j.routes[0].summary;
  return{id,min:r.travelTimeInSeconds/60,delay:(r.trafficDelayInSeconds||0)/60,mi:r.lengthInMeters/1609.34,blocked:r.lengthInMeters/1609.34>TOTAL-s.mi+(id==='i40'?15:85)}}
 // crash and jam reports for the next 150 miles, or around the gorge before the trip starts
 async function ttReports(s){const from=s.started?s.mi:150,F=encodeURIComponent('{incidents{type,geometry{type,coordinates},properties{iconCategory,magnitudeOfDelay,delay,roadNumbers,startTime}}}');

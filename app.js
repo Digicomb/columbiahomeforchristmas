@@ -34,16 +34,16 @@ const ptAt=m=>{let i=LINE.mi.findIndex(x=>x>=m);if(i<0)i=LINE.c.length-1;return[
 /* hero scene */
 {let s='<circle cx="985" cy="150" r="52" fill="#ffc93c"/>';
  const hill=(f,y,a,w,p)=>{let d='M-20 480';for(let x=-20;x<=1220;x+=20)d+=`L${x} ${(y+Math.sin(x/w+p)*a+Math.sin(x/(w*.43)+p*2)*a*.35).toFixed(1)}`;return`<path d="${d}L1220 480Z" fill="${f}"/>`};
- const fir=(x,y,h,c)=>`<path d="M${x} ${y-h}l${h*.24} ${h*.42}h${-h*.1}l${h*.18} ${h*.4}h${-h*.64}l${h*.18} ${-h*.4}h${-h*.1}z" fill="${c}"/><path d="M${x} ${y-h}l${h*.13} ${h*.23}q${-h*.13} ${h*.07} ${-h*.26} 0z" fill="#fff"/><rect x="${x-h*.04}" y="${y-h*.18}" width="${h*.08}" height="${h*.18}" fill="#8a5a3c"/>`;
- s+=hill('#c9bbf2',290,34,150,1.1)+hill('#a8e0c4',330,24,190,2.6);
- [[60,372,70],[470,388,62],[560,384,80],[770,372,64],[1035,362,84],[1100,374,60],[1160,366,74]].forEach(f=>s+=fir(...f,'#1c7657'));
- s+=hill('#ffffff',380,12,210,.4)+'<path d="M-20 432q310 -34 620 -10t620 -6v44q-310 -16 -620 6t-620 12z" fill="#4a4076"/><path d="M-20 455q310 -34 620 -11t620 -6" fill="none" stroke="#ffc93c" stroke-width="4" stroke-dasharray="26 20"/>';
- s+='<g class="bob"><use href="#van" x="585" y="318" width="205" height="126"/></g>';
- s+=`<g transform="translate(930 388)"><circle r="24" cy="6" fill="#fff" stroke="#cfe3ea" stroke-width="2"/><circle r="16" cy="-28" fill="#fff" stroke="#cfe3ea" stroke-width="2"/><circle cx="-5" cy="-32" r="2" fill="#2d2454"/><circle cx="6" cy="-32" r="2" fill="#2d2454"/><path d="M0 -28l13 4-13 2z" fill="#f08a24"/><path d="M-15 -17q15 9 30 0v7q-15 8 -30 0z" fill="#cf2847"/></g>`;
+ const fir=(x,y,h,c)=>`<path class="fir" d="M${x} ${y-h}l${h*.24} ${h*.42}h${-h*.1}l${h*.18} ${h*.4}h${-h*.64}l${h*.18} ${-h*.4}h${-h*.1}z" fill="${c}"/><path d="M${x} ${y-h}l${h*.13} ${h*.23}q${-h*.13} ${h*.07} ${-h*.26} 0z" fill="#fff"/><rect x="${x-h*.04}" y="${y-h*.18}" width="${h*.08}" height="${h*.18}" fill="#8a5a3c"/>`;
+ s+=hill('#c9bbf2',354,22,150,1.1)+hill('#a8e0c4',376,13,190,2.6);
+ [[40,398,58],[418,400,54],[1055,390,86],[1118,398,58],[1172,394,76]].forEach(f=>s+=fir(...f,'#1c7657'));
+ s+=hill('#ffffff',394,8,210,.4)+'<path d="M-20 432q310 -34 620 -10t620 -6v44q-310 -16 -620 6t-620 12z" fill="#4a4076"/><path d="M-20 455q310 -34 620 -11t620 -6" fill="none" stroke="#ffc93c" stroke-width="4" stroke-dasharray="26 20"/>';
+ s+='<g class="bob"><use id="sleigh" href="#van" y="318" width="340" height="138"/></g>';
+ s+=`<g transform="translate(985 392)"><circle r="24" cy="6" fill="#fff" stroke="#cfe3ea" stroke-width="2"/><circle r="16" cy="-28" fill="#fff" stroke="#cfe3ea" stroke-width="2"/><circle cx="-5" cy="-32" r="2" fill="#2d2454"/><circle cx="6" cy="-32" r="2" fill="#2d2454"/><path d="M0 -28l13 4-13 2z" fill="#f08a24"/><path d="M-15 -17q15 9 30 0v7q-15 8 -30 0z" fill="#cf2847"/></g>`;
  let w='M-10 14',b='';const C=['#cf2847','#ffc93c','#1c7657','#7a5fd0'];for(let i=0;i<6;i++){const x=i*204-10;w+=`q102 52 204 0`;for(let k=1;k<6;k++){const u=k/6,X=x+204*u,Y=14+104*u*(1-u);b+=`<ellipse cx="${X}" cy="${Y+10}" rx="7" ry="10" fill="${C[(i*5+k)%4]}"/>`}}
  $('scene').innerHTML=s+`<g id="lights"><path d="${w}" fill="none" stroke="#2d2454" stroke-width="3"/>${b}</g>`;
  // keep the lights at the top when the picture is cropped
- const fit=()=>{const r=$('scene').getBoundingClientRect(),k=Math.max(r.width/1200,r.height/480);$('lights').setAttribute('transform',`translate(0 ${480-r.height/k})`)};fit();addEventListener('resize',fit)}
+ const fit=()=>{const r=$('scene').getBoundingClientRect(),k=Math.max(r.width/1200,r.height/480);$('lights').setAttribute('transform',`translate(0 ${480-r.height/k})`);$('sleigh').setAttribute('x',Math.min(590,600+r.width/k/2-355))};fit();addEventListener('resize',fit)}
 
 /* are we there yet? */
 let asked=0;
@@ -97,10 +97,10 @@ function times(s){document.querySelectorAll('[data-t]').forEach(e=>{const m=TL[e
 fetch('https://maps.kytc.ky.gov/arcgis/rest/services/RealTime/RestAreaLocations_Ext_Prd/MapServer/0/query?where=OBJECTID%20IN(26,28)&outFields=OBJECTID,FacilityName,Status&returnGeometry=false&f=json').then(r=>r.json()).then(j=>j.features.forEach(f=>{const a=f.attributes,e=$('w'+a.OBJECTID);if(!e||!/Whitley|Woodford/.test(a.FacilityName)||!a.Status)return;const ok=/^open/i.test(a.Status);e.innerHTML=`<span class="tag${ok?'':' shut'}">${ok?'Open now, says Kentucky':esc(a.Status)}</span>`})).catch(()=>{});
 
 /* board game: one square per 20 miles, plus home */
-const SQ=[['🏁','Start! Buckle up'],['👋','Wave at a truck'],['🎵','Sing Jingle Bells'],['🔴','Find something red'],['🚽','Potty stop!'],['🎉','North Carolina! Cheer!'],['👂','Mountains! Pop your ears'],['🐻','Growl like a bear'],['🍟','Lunch time!'],['🐢','Turtle road. Whisper!'],['🎸','Tennessee! Air guitar'],['🦌','Make antlers'],['🦫','Beaver time!'],['🚌','Count 3 buses'],['❄️','Be a snowflake'],['🐴','Kentucky! Potty stop'],['🐄','Moo at a cow'],['😝','Silliest face wins'],['🎅','Ho ho ho!'],['🤫','Quiet as a mouse'],['🔵','Find something blue'],['🐎','Gallop! Horse farms'],['🌟','Last potty stop!'],['💡','Count Christmas lights'],['🤗','Hug your sister'],['🌉','Bridge! Hello, Indiana'],['🎄','HOME!']];
+const SQ=[['🏁','Start! Buckle up'],['👋','Wave at a truck'],['🎵','Sing Jingle Bells'],['🔴','Find something red'],['🚽','Potty stop!'],['🎉','North Carolina! Cheer!'],['👂','Mountains! Pop your ears'],['🐻','Growl like a bear'],['🍟','Lunch time!'],['🐢','Turtle road. Whisper!'],['🎸','Tennessee! Air guitar'],['🦌','Make antlers'],['🦫','Beaver time!'],['🚌','Count 3 buses'],['❄️','Be a snowflake'],['🐴','Kentucky! Potty stop'],['🐄','Moo at a cow'],['😝','Silliest face wins'],['🎅','Ho ho ho!'],['🤫','Quiet as a mouse'],['🔵','Find something blue'],['🐎','Gallop! Horse farms'],['🌟','Last potty stop!'],['💡','Count Christmas lights'],['🤗','Hug your sister'],['🌉','Bridge! Hello, Indiana'],['<svg viewBox="0 0 67 100" role="img" aria-label="The state of Indiana"><use href="#indiana"/></svg>','INDIANA!']];
 const COL=['#ffc93c','#ffb3c1','#a9dcee','#a8e0c4','#c9bbf2'],wide=matchMedia('(min-width:761px)');
 function board(s){const n=wide.matches?9:3,here=s.done?26:Math.min(25,Math.floor(s.mi/20)),key=[n,here,s.started].join();if(board.k===key)return;board.k=key;
- $('board').innerHTML=SQ.map((q,i)=>{const r=Math.floor(i/n),back=r%2,c=back?n-i%n:i%n+1;return`<div class="sq${i<here?' done':''}${i===here?' here':''}${back?' back':''}" style="grid-area:${r+1}/${c};background:${COL[i%5]}"${i===here?' aria-current="step"':''}><span class="em">${q[0]}</span><span>${q[1]}</span>${i===here?'<svg viewBox="0 0 150 92" role="img" aria-label="The van is here"><use href="#van"/></svg>':''}</div>`}).join('')}
+ $('board').innerHTML=SQ.map((q,i)=>{const r=Math.floor(i/n),back=r%2,c=back?n-i%n:i%n+1;return`<div class="sq${i<here?' done':''}${i===here?' here':''}${back?' back':''}${i===26?' last':''}" style="grid-area:${r+1}/${c};background:${COL[i%5]}"${i===here?' aria-current="step"':''}><span class="em">${q[0]}</span><span>${q[1]}</span>${i===here?'<svg class="van" viewBox="0 0 300 122" role="img" aria-label="The minivan sleigh is here"><use href="#van"/></svg>':''}</div>`}).join('')}
 wide.addEventListener('change',()=>clock());
 
 /* I spy */

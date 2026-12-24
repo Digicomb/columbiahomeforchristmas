@@ -24,7 +24,7 @@ p{margin:0}a{color:var(--green);text-underline-offset:2px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
 section{padding:clamp(40px,5vw,64px) 0}section.wrap{padding-block:clamp(40px,5vw,64px)}
 .lead{max-width:66ch;margin-bottom:20px}
-.hero{position:relative;height:clamp(440px,46vw,570px);background:#bfe6f1;overflow:hidden}
+.hero{position:relative;height:max(clamp(440px,46vw,620px),32vw);background:#bfe6f1;overflow:hidden}
 .hero>svg{position:absolute;inset:0;width:100%;height:100%}
 .hero .wrap{position:relative;padding-top:clamp(56px,6.5vw,84px)}
 .hero p{font-size:clamp(17px,1.8vw,22px);margin-top:10px;max-width:36ch}
@@ -99,9 +99,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 #board{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:7px;margin-top:44px}
 .sq{position:relative;aspect-ratio:1/1.06;border-radius:14px;color:var(--ink);padding:7px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;font-size:13px;line-height:1.15}
 .sq .em{font-size:clamp(24px,3vw,34px);line-height:1.2}
-.sq.done{opacity:.5}.sq.here{outline:5px solid #fff;outline-offset:-1px;z-index:2}
-.sq svg{position:absolute;width:88%;left:6%;top:-39%;filter:drop-shadow(0 3px 2px #0007)}
-.sq.back svg{transform:scaleX(-1)}
+.sq .em svg{display:block;height:66px;width:auto;margin:auto}.sq.last{font-weight:700;background:#fff!important}.sq.done{opacity:.5}.sq.here{outline:5px solid #fff;outline-offset:-1px;z-index:2}
+.sq svg.van{position:absolute;width:122%;left:-11%;top:-33%;filter:drop-shadow(0 3px 2px #0007)}
+.sq.back svg.van{transform:scaleX(-1)}
 .players{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
 .players button{font:800 18px Grandstander,sans-serif;border:4px solid transparent;border-radius:16px;padding:10px 16px 7px;min-height:52px;color:var(--ink);background:var(--c);cursor:pointer}
 .players button[aria-pressed=true]{border-color:#fff}
@@ -123,20 +123,28 @@ th{font-size:15px;color:var(--mute)}
 .rule p{max-width:70ch}.rule p+p{margin-top:8px}
 footer{padding:26px 0 46px;color:var(--mute);font-size:15px}
 @media(max-width:760px){.now{grid-template-columns:minmax(0,1fr)}#spy{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#spy button{font-size:14px;min-height:92px}#spy button span{font-size:34px}
- #board{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.sq{aspect-ratio:1/.82;font-size:15px}.sq .em{font-size:34px}.sq svg{width:62%;left:19%;top:-34%}
+ #board{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.sq{aspect-ratio:1/.82;font-size:15px}.sq .em{font-size:34px}.sq svg.van{width:88%;left:6%;top:-38%}.sq.last .em svg{height:58px}
  .stops li{grid-template-columns:70px 38px minmax(0,1fr);gap:0 10px}.stops time{font-size:16px}.stops li.drive time{font-size:15px}.stops .dot b{width:38px;height:38px;font-size:20px}.seg{width:100%}.seg button{flex:1;padding:0 4px;font-size:15px}#map{height:54vh}nav a{padding:12px 9px}.lbl.st{font-size:17px}
  #traffic thead{display:none}#traffic tr{display:block;padding:12px 0;border-bottom:2px solid var(--rule)}#traffic td{display:block;border:0;padding:0}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.hero .bob{animation:bob .7s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-3px)}}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="van" viewBox="0 0 150 92">
- <path d="M38 23 70 8l34 15z" fill="#1c7657"/><path d="M52 24 72 3l22 21z" fill="#25936d"/><rect x="100" y="18" width="13" height="6" rx="2" fill="#8a5a3c"/><path d="M34 25h84" stroke="#2d2454" stroke-width="3"/>
- <path d="M8 74V42q2-15 17-16h66q12 0 21 10l12 12q18 3 20 15v11q0 4-4 4H12q-4 0-4-4z" fill="#cf2847"/><path d="M8 64h136v10q0 4-4 4H12q-4 0-4-4z" fill="#a81f3a"/>
- <path d="M17 47V40q1-7 9-7h14v14zM45 33h22v14H45zM72 33h18q8 0 14 7l7 7H72z" fill="#dff4fb"/>
- <g fill="#ffd9b8"><circle cx="30" cy="42" r="5"/><circle cx="51" cy="42" r="5"/><circle cx="62" cy="42" r="5"/><circle cx="84" cy="41" r="5"/></g><g fill="#ffc93c"><circle cx="30" cy="37" r="2.6"/><circle cx="51" cy="37" r="2.6"/><circle cx="62" cy="37" r="2.6"/></g>
- <path d="M43 50v24M70 50v24" stroke="#8f1730" stroke-width="1.6"/><path d="M50 54h8M78 54h8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="139" cy="60" r="4.5" fill="#fff3b8"/>
- <g><circle cx="37" cy="77" r="13" fill="#2d2454"/><circle cx="37" cy="77" r="5.5" fill="#cfd6e6"/><circle cx="113" cy="77" r="13" fill="#2d2454"/><circle cx="113" cy="77" r="5.5" fill="#cfd6e6"/></g></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="van" viewBox="0 0 300 122">
+ <path d="M44 27 84 8l40 19z" fill="#1c7657"/><path d="M60 27 88 2l27 25z" fill="#25936d"/><path d="M38 29h92" stroke="#2d2454" stroke-width="3"/>
+ <path d="M30 96v11M78 96v11M140 96v11" stroke="#d99a1c" stroke-width="5"/><path d="M8 100q2 8 14 8h146q22 0 24-18 0-10-9-10-7 0-7 6" fill="none" stroke="#d99a1c" stroke-width="6" stroke-linecap="round"/>
+ <path d="M10 88V48q1-18 19-18h92q13 0 22 10l17 19q21 2 23 17v12q0 9-9 9H20q-10 0-10-9z" fill="#cf2847"/><path d="M10 78h173v10q0 9-9 9H20q-10 0-10-9z" fill="#a81f3a"/>
+ <path d="M10 79q9 8 17 0t17 0 17 0 17 0 17 0 17 0 17 0 17 0 17 0 17 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+ <path d="M18 69V47q1-9 10-9h65v31zM100 69V38h20q9 0 15 7l18 24z" fill="#dff4fb"/>
+ <path d="M21 69q1-9 10-9t10 9z" fill="#7a5fd0"/><circle cx="21" cy="57" r="3.6" fill="#6b432b"/><circle cx="41" cy="57" r="3.6" fill="#6b432b"/><circle cx="31" cy="51.5" r="9.6" fill="#6b432b"/><circle cx="31" cy="54" r="8" fill="#ffd9b8"/><path d="M22.6 52q1-8 8.4-8t8.4 8q-5-4-8.4-4t-8.4 4z" fill="#6b432b"/><path d="M31 43l-5-3.5v7zM31 43l5-3.5v7z" fill="#ffc93c"/><circle cx="31" cy="43" r="1.6" fill="#f08a24"/><circle cx="28.2" cy="53" r="1.2" fill="#2d2454"/><circle cx="33.8" cy="53" r="1.2" fill="#2d2454"/><path d="M28.2 56.6q2.8 2.8 5.6 0" fill="none" stroke="#a81f3a" stroke-width="1.3" stroke-linecap="round"/><path d="M45 69q1-9 10-9t10 9z" fill="#1c7657"/><circle cx="45" cy="57" r="3.6" fill="#a8672f"/><circle cx="65" cy="57" r="3.6" fill="#a8672f"/><circle cx="55" cy="51.5" r="9.6" fill="#a8672f"/><circle cx="55" cy="54" r="8" fill="#ffd9b8"/><path d="M46.6 52q1-8 8.4-8t8.4 8q-5-4-8.4-4t-8.4 4z" fill="#a8672f"/><path d="M55 43l-5-3.5v7zM55 43l5-3.5v7z" fill="#ffc93c"/><circle cx="55" cy="43" r="1.6" fill="#f08a24"/><circle cx="52.2" cy="53" r="1.2" fill="#2d2454"/><circle cx="57.8" cy="53" r="1.2" fill="#2d2454"/><path d="M52.2 56.6q2.8 2.8 5.6 0" fill="none" stroke="#a81f3a" stroke-width="1.3" stroke-linecap="round"/><path d="M69 69q1-9 10-9t10 9z" fill="#f08a24"/><circle cx="69" cy="57" r="3.6" fill="#4d3322"/><circle cx="89" cy="57" r="3.6" fill="#4d3322"/><circle cx="79" cy="51.5" r="9.6" fill="#4d3322"/><circle cx="79" cy="54" r="8" fill="#ffd9b8"/><path d="M70.6 52q1-8 8.4-8t8.4 8q-5-4-8.4-4t-8.4 4z" fill="#4d3322"/><path d="M79 43l-5-3.5v7zM79 43l5-3.5v7z" fill="#ffc93c"/><circle cx="79" cy="43" r="1.6" fill="#f08a24"/><circle cx="76.2" cy="53" r="1.2" fill="#2d2454"/><circle cx="81.8" cy="53" r="1.2" fill="#2d2454"/><path d="M76.2 56.6q2.8 2.8 5.6 0" fill="none" stroke="#a81f3a" stroke-width="1.3" stroke-linecap="round"/><path d="M102 53q-1 13-2 14h24q-1-1-2-14z" fill="#6b432b"/><path d="M102 69q1-9 10-9t10 9z" fill="#1c7657"/><circle cx="112" cy="51.5" r="9.6" fill="#6b432b"/><circle cx="112" cy="54" r="8" fill="#ffd9b8"/><path d="M103.6 52q1-8 8.4-8t8.4 8q-5-4-8.4-4t-8.4 4z" fill="#6b432b"/><circle cx="109.2" cy="53" r="1.2" fill="#2d2454"/><circle cx="114.8" cy="53" r="1.2" fill="#2d2454"/><path d="M109.2 56.6q2.8 2.8 5.6 0" fill="none" stroke="#a81f3a" stroke-width="1.3" stroke-linecap="round"/><path d="M124 69q1-9 10-9t10 9z" fill="#2d2454"/><circle cx="134" cy="51.5" r="9.6" fill="#4d3322"/><circle cx="134" cy="54" r="8" fill="#ffd9b8"/><path d="M125.6 52q1-8 8.4-8t8.4 8q-5-4-8.4-4t-8.4 4z" fill="#4d3322"/><path d="M126.3 56q1 7.5 7.7 7.5t7.7-7.5q-3 2-7.7 2t-7.7-2z" fill="#4d3322"/><circle cx="131.2" cy="53" r="1.2" fill="#2d2454"/><circle cx="136.8" cy="53" r="1.2" fill="#2d2454"/><path d="M131.2 56.6q2.8 2.8 5.6 0" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>
+ <path d="M96.500 40v38" stroke="#8f1730" stroke-width="2"/><circle cx="178" cy="72" r="5" fill="#fff3b8"/>
+ <path d="M176 64Q210 52 243 66M176 70Q206 76 238 78" fill="none" stroke="#2d2454" stroke-width="2.200"/>
+ <path d="M226 84l-9 11-8 9" fill="none" stroke="#8a5a3c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M232 86l-3 12 6 9" fill="none" stroke="#8a5a3c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M254 85l12 8 8-5" fill="none" stroke="#8a5a3c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M250 86l8 13 9 2" fill="none" stroke="#8a5a3c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M212 70q-8-7-3-12 7 2 9 9z" fill="#fff"/><ellipse cx="236" cy="76" rx="25" ry="13.500" fill="#a06a43"/><path d="M246 74q6-22 14-31l15 10q-10 12-14 30z" fill="#a06a43"/>
+ <path d="M263 34q-3-11-12-17M259 24l-10 1M271 33q1-13 9-20M273 23l10-1M277 17l-3-8" fill="none" stroke="#6b432b" stroke-width="3.400" stroke-linecap="round"/>
+ <path d="M258 40l-11-5q2 9 11 11z" fill="#8a5a3c"/><ellipse cx="270" cy="45" rx="15" ry="11" fill="#a06a43" transform="rotate(18 270 45)"/><circle cx="271" cy="41" r="2" fill="#2d2454"/><path d="M272 54q6 2 10-1" fill="none" stroke="#2d2454" stroke-width="1.500" stroke-linecap="round"/>
+ <circle cx="286" cy="49" r="11" fill="#ff5a5a" opacity=".3"/><circle cx="286" cy="49" r="6.500" fill="#e8122f"/><circle cx="284" cy="47" r="1.800" fill="#fff"/>
+ <path d="M247 61l19 8" stroke="#1c7657" stroke-width="6" stroke-linecap="round"/><path d="M240 63q-3 13 1 26" fill="none" stroke="#1c7657" stroke-width="5"/><g fill="#ffc93c"><circle cx="250" cy="64" r="2.400"/><circle cx="257" cy="67" r="2.400"/><circle cx="264" cy="69" r="2.400"/></g></symbol><symbol id="indiana" viewBox="0 0 67 100"><path d="M14.2 5.2L15.1 6.0L16.3 5.9L17.7 7.2L19.5 7.2L21.3 6.7L24.6 5.2L26.6 4.0L32.3 4.0L44.9 4.0L56.8 4.0L62.3 4.0L62.3 5.5L62.4 10.3L62.4 37.6L62.2 46.3L62.2 55.0L62.1 60.5L62.1 65.2L60.9 66.1L61.8 67.9L61.2 69.3L62.5 70.2L61.9 71.6L62.3 72.5L60.9 72.4L59.8 72.9L57.0 74.0L56.2 74.8L54.9 74.6L54.3 73.7L52.7 73.9L51.6 73.7L50.9 74.4L51.1 76.9L51.5 78.3L50.5 79.1L50.1 79.9L48.1 80.6L46.9 83.8L45.7 84.6L44.8 84.1L43.8 85.6L42.8 87.0L42.9 88.7L42.5 90.1L40.6 91.0L39.5 90.5L38.1 90.5L36.4 89.4L36.4 87.6L35.0 86.2L35.4 87.2L34.5 87.7L33.5 87.8L33.5 88.7L33.1 89.6L32.0 89.8L31.9 91.6L30.7 92.6L30.6 93.8L29.9 94.4L29.8 92.9L28.5 93.2L27.1 91.0L26.0 91.0L25.1 92.1L23.3 92.6L22.3 95.1L21.2 95.7L20.7 94.5L19.5 94.2L18.1 93.1L16.7 92.2L15.4 92.1L14.6 92.8L13.7 92.5L13.3 91.5L12.3 92.7L13.0 93.9L12.2 94.7L11.7 93.6L8.7 93.6L8.0 92.6L6.8 93.3L7.4 95.1L6.7 96.0L5.2 95.4L4.3 94.7L4.0 93.0L5.5 93.2L4.6 92.6L5.5 91.3L5.6 90.1L6.3 89.2L7.1 87.4L6.2 86.2L5.9 85.0L7.1 83.9L8.3 84.4L9.2 82.4L10.5 80.5L11.9 78.9L11.9 77.6L12.5 76.0L13.8 75.1L14.7 73.6L13.7 70.9L14.4 68.7L13.2 67.9L13.3 66.4L12.3 65.3L12.1 63.8L13.3 62.6L12.7 61.6L12.8 60.5L14.0 59.6L14.0 52.8L14.0 44.9L14.0 38.8L14.1 33.9L14.1 10.2L14.2 5.2Z" fill="#1c7657" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M45.8 71.3L47.8 76.5L53.4 76.8L49.0 80.3L50.5 85.8L45.8 82.7L41.1 85.8L42.5 80.3L38.2 76.8L43.8 76.5z" fill="#ffc93c" stroke="#2d2454" stroke-width="1.2" stroke-linejoin="round"/></symbol></svg>
 <div id="practice" hidden><div class="wrap">Practice mode: this page is pretending it’s <span id="ptime"></span>.</div></div>
 <header class="hero"><svg id="scene" viewBox="0 0 1200 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
  <div class="wrap"><h1>Columbia Home for Christmas</h1><p>South Carolina to Jeffersonville, Indiana, on Saturday, December 26. Five stops, four state lines and one very big beaver.</p></div></header>
@@ -179,7 +187,7 @@ footer{padding:26px 0 46px;color:var(--mute);font-size:15px}
 
 <section id="girls" class="girls"><div class="wrap">
  <h2>The great big road game</h2>
- <p class="lead">The van moves one square every 20 miles. When it lands on a new square, everybody does what the square says.</p>
+ <p class="lead">Rudolph pulls the minivan sleigh one square every 20 miles. When it lands on a new square, everybody does what the square says.</p>
  <div id="board"></div>
  <h2 style="margin-top:52px">I spy</h2>
  <p class="lead">Pick your team, then tap what you see out the window. Fill your whole card and you pick the next song.</p>
